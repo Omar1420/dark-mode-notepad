@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gelişmiş Koyu Tema Not Defteri Uygulaması</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body class="dark-mode"> 
+    
+    <main>
+        <section class="not-giris kart">
+            <h2>Yeni Not Ekle</h2>
+            <div class="form-alani">
+                <input type="text" id="not-baslik" placeholder="Not Başlığı (Zorunlu)">
+                <textarea id="not-icerik" placeholder="Not İçeriği (Zorunlu)" rows="8"></textarea>
+
+                <div class="butonlar">
+                    <button id="kaydet-btn" class="ana-btn">Kaydet</button> 
+                    <button id="temizle-btn" class="ikincil-btn">Temizle</button> 
+                </div>
+                <p id="hata-mesaji" class="hata"></p> 
+            </div>
+        </section>
+
+        <section class="not-liste">
+            <h2>Kaydedilen Notlar</h2>
+            <div id="notlar-container">
+                <p class="bilgi-mesaji">Henüz bir not eklenmedi.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

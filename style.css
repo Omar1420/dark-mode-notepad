@@ -1,0 +1,189 @@
+
+:root {
+    /* Mor ve Turkuaz Vurgu Renkleri */
+    --primary-color: #bb86fc;     
+    --primary-light: #d8b8ff;     
+    --accent-color: #03dac6;      
+    --success-color: #66bb6a;     
+    --danger-color: #cf6679;      
+    
+    /* Tema Renkleri */
+    --bg-color: #121212;          
+    --surface-color: #1e1e1e;     
+    --text-color: #e0e0e0;        
+    --subtle-text-color: #a0a0a0; 
+    --border-color: #333333;      
+    --text-light: #121212;        
+    
+    /* Derinlik ve Gölge */
+    --shadow-base: 0 5px 15px rgba(0, 0, 0, 0.5); 
+    --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.7); 
+} 
+
+
+/* --- Temel Stil ve Düzen --- */
+body {
+    font-family: 'Poppins', sans-serif; 
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color); 
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.5s, color 0.5s; 
+}
+
+main {
+    display: grid; 
+    grid-template-columns: 1fr 2fr; 
+    gap: 40px; 
+    max-width: 1400px;
+    margin: 50px auto; 
+    padding: 30px;
+}
+
+h2 {
+    font-weight: 700;
+    color: var(--primary-color); 
+    border-bottom: 3px solid var(--accent-color); 
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+.kart {
+    background-color: var(--surface-color); 
+    padding: 30px; 
+    border-radius: 16px; 
+    box-shadow: var(--shadow-base); 
+    border: 1px solid var(--border-color); 
+    box-sizing: border-box; 
+    transition: box-shadow 0.3s;
+}
+
+/* --- Form Elemanları --- */
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color); 
+    border-radius: 8px;
+    background-color: var(--surface-color); 
+    color: var(--text-color);
+    box-sizing: border-box; 
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--primary-color); 
+    box-shadow: 0 0 0 4px rgba(187, 134, 252, 0.2); 
+    outline: none;
+}
+::placeholder {
+    color: var(--subtle-text-color);
+    opacity: 0.7;
+}
+
+/* --- Butonlar --- */
+.butonlar {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap; 
+}
+
+.ana-btn, .ikincil-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px; 
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    color: var(--text-color); 
+}
+
+.ana-btn:hover, .ikincil-btn:hover {
+    transform: translateY(-3px); 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.ana-btn { 
+    background-color: var(--success-color);
+    color: var(--text-light); 
+}
+.ana-btn.duzenle-modunda {
+    background-color: var(--primary-color); 
+    color: var(--text-light);
+}
+
+.ikincil-btn { 
+    background-color: var(--subtle-text-color);
+    color: var(--text-light); 
+}
+
+/* --- Not Kartları --- */
+#notlar-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px; 
+}
+
+.not-kart {
+    background-color: var(--surface-color); 
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid var(--accent-color); 
+    box-shadow: var(--shadow-base);
+    transition: box-shadow 0.4s, transform 0.4s;
+}
+
+/* --- Aksiyon Butonları --- */
+.duzenle-btn {
+    background-color: var(--primary-color); 
+    color: var(--text-light);
+}
+
+.sil-btn {
+    background-color: var(--danger-color); 
+    color: var(--text-light);
+}
+
+/* --- Mesaj Stilleri (Hata Mesajı Görünürlüğü Fix) --- */
+.hata, .basari-mesaji {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: 600;
+    display: none; 
+}
+
+.goster {
+    display: block; /* Mesajı görünür yapar */
+}
+
+.hata { 
+    color: var(--danger-color); 
+    background-color: #3b1d24; 
+    border: 1px solid var(--danger-color);
+}
+
+.basari-mesaji {
+    color: var(--success-color);
+    background-color: #1e3d23;
+    border: 1px solid var(--success-color);
+}
+
+/* --- Responsive Düzeltmeler --- */
+@media (max-width: 900px) {
+    main {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+    .butonlar {
+        flex-direction: column;
+    }
+    .ana-btn, .ikincil-btn {
+        width: 100%;
+    }
+}
